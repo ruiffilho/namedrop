@@ -341,11 +341,11 @@ $('k-copy').onclick=async()=>{if(!shot)return;try{await navigator.clipboard.writ
 
 /* ---------- carga ---------- */
 async function load(){
-  const r=await fetch('ruas.json?v=1');if(!r.ok)throw 0;
+  const r=await fetch('ruas.json?v=2');if(!r.ok)throw 0;
   const t=await r.json();
-  M=t.ruas.map(s=>{const l=s.g.map(dec),path=new Path2D();l.forEach(a=>trace(path,a));return{id:s.i,n:s.n,u:s.r,p:s.m,c:s.c,x:s.x,f:TR[s.i]||s.f,l,path,b:box(l),t:miolo(words(semTipo(s.n))),w:words(semTipo(s.n))}});
+  M=t.ruas.map(s=>{const l=s.g.map(dec),path=new Path2D();l.forEach(a=>trace(path,a));return{id:s.i,n:s.n,u:s.r,p:s.m,c:s.c,x:s.x,f:TR[s.i]||s.f,a:s.a||[],l,path,b:box(l),t:miolo(words(semTipo(s.n))),w:words(semTipo(s.n))}});
   [...M].sort(by).forEach((m,i)=>m.rk=i+1);
-  for(const m of M){byId.set(m.id,m);chaves(m.n).forEach((k,i)=>add(K[i],k,m))}
+  for(const m of M){byId.set(m.id,m);[m.n,...m.a].forEach(n=>chaves(n).forEach((k,i)=>add(K[i],k,m)))}
   R.forEach((_,u)=>{const l=M.filter(m=>m.u===u).sort(by),lines=new Path2D(),b={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9};l.forEach((m,i)=>{m.sk=i+1;lines.addPath(m.path);b.x0=Math.min(b.x0,m.b.x0);b.y0=Math.min(b.y0,m.b.y0);b.x1=Math.max(b.x1,m.b.x1);b.y1=Math.max(b.y1,m.b.y1)});states[u]={n:l.length,b,lines}});
   fundo=new Path2D();t.fundo.forEach(a=>trace(fundo,dec(a)));
   viz=area(t.vizinhos);agua=area(t.agua);land=area(t.terra);
