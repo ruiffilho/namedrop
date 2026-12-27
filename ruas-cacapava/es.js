@@ -213,7 +213,7 @@ function ui(){
   for(const t of ['list','uf','miss'])$('t-'+t).setAttribute('aria-selected',t===tab);
   let h='';
   if(tab==='list'){
-    if(!got.length)h=`<p class="note">${scope!==''?R[scope][0]+" está en blanco. ¿Qué calle conoces por allá?":"La ciudad está apagada. Empieza por una calle que conozcas."}</p><p class="note">“Rua” e “Avenida” são opcionais, e abreviações como “Mal.” e “Gen.” valem. Se uma rua e uma travessa têm o mesmo nome, escreva qual delas é.</p><p class="note">Las calles que solo tienen número o letra, como “Rua 11”, no cuentan.</p>`;
+    if(!got.length)h=`<p class="note">${scope!==''?R[scope][0]+" está en blanco. ¿Qué calle conoces por allá?":"La ciudad está apagada. Empieza por una calle que conozcas."}</p><p class="note">“Rua” y “Avenida” son opcionales, y valen abreviaturas como “Mal.” y “Gen.”. Si una rua y una travessa tienen el mismo nombre, escribe cuál de las dos es.</p><p class="note">Las calles que solo tienen número o letra, como “Rua 11”, no cuentan.</p>`;
     else{
       const l=sort==='rec'?[...got].reverse():sort==='pop'?[...got].sort(by):[...got].sort((a,b)=>a.n.localeCompare(b.n,"es",{numeric:true}));
       h='<div class="bar">'+[['rec',"Recientes"],['pop',"Tamaño"],['az','A a Z']].map(([k,t])=>`<button class="btn ${sort===k?'on':''}" data-sort="${k}">${t}</button>`).join('')+'</div>'+l.map(m=>row(m.id,m.u,1,esc(m.n),len(m.p))).join('');
