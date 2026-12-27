@@ -13,7 +13,7 @@ q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString('pt-BR'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // regiões da cidade: [nome, cor, nome curto, outros jeitos de escrever]
 const R=[['Cidade','hsl(41 90% 56%)','Cidade']];
-const tint=u=>R[u][1];
+const tint=u=>R[u][1],ULT='hsl(330 88% 54%)',cor=(i,u)=>i===G.ids[G.ids.length-1]?ULT:tint(u);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- nomes ---------- */
@@ -155,7 +155,8 @@ function paint(now){
   pulses=pulses.filter(p=>now-p.t<1500);
   const P=new Map(pulses.map(p=>[p.m,Math.max(0,(now-p.t)/1500)]));
   for(const m of M)if(has.has(m.id)&&vis(m.b)){c.globalAlpha=inn(m)?1:.2;c.strokeStyle=tint(m.u);c.lineWidth=thick(m,k)/k;c.stroke(m.path)}
-  for(const[m,f]of P){c.globalAlpha=1-f;c.strokeStyle=col.ink;c.lineWidth=(thick(m,k)+5)/k;c.stroke(m.path);if(has.has(m.id)){c.globalAlpha=1;c.strokeStyle=tint(m.u);c.lineWidth=thick(m,k)/k;c.stroke(m.path)}}
+  const zu=byId.get(G.ids[G.ids.length-1]);if(zu){c.globalAlpha=1;c.strokeStyle=ULT;c.lineWidth=(thick(zu,k)+1.5)/k;c.stroke(zu.path)}
+  for(const[m,f]of P){c.globalAlpha=1-f;c.strokeStyle=col.ink;c.lineWidth=(thick(m,k)+5)/k;c.stroke(m.path);if(has.has(m.id)){c.globalAlpha=1;c.strokeStyle=cor(m.id,m.u);c.lineWidth=(thick(m,k)+(m===zu?1.5:0))/k;c.stroke(m.path)}}
   c.globalAlpha=1;
   if(anim||pulses.length)draw();
 }
@@ -201,7 +202,7 @@ $('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').oncli
 const puxa=v=>{const a=document.querySelector('aside');a.classList.toggle('aberto',v);a.scrollTop=0;$('puxa').setAttribute('aria-expanded',a.classList.contains('aberto'))};
 $('puxa').onclick=()=>puxa();$('body').addEventListener('click',e=>{if(e.target.closest('[data-go]'))puxa(false)});
 
-const row=(id,u,f,a,b,x='')=>`<button class="row" data-go="${id}" style="--c:${tint(u)}"><i class="${f?'f':''}"></i><span>${a}${x}</span><span>${b}</span></button>`;
+const row=(id,u,f,a,b,x='')=>`<button class="row" data-go="${id}" style="--c:${cor(id,u)}"><i class="${f?'f':''}"></i><span>${a}${x}</span><span>${b}</span></button>`;
 const by=(a,b)=>b.p-a.p,sum=l=>l.reduce((s,m)=>s+m.p,0);
 const pct=x=>(100*x).toLocaleString('pt-BR',{maximumFractionDigits:x<.1?2:1})+'%';
 function ui(){
