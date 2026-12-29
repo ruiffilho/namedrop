@@ -99,7 +99,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(tudo){conta.para();for(const n of [1,2,3])if(n!==SLOT){const g=partLe(n);if(g?.uid&&(tudo||partLimpa(g)))localStorage.removeItem(chavePart(n))}G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved('Progresso salvo neste navegador.');import('../conta.js?v=14').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved('Progresso salvo neste navegador.');import('../conta.js?v=15').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

@@ -34,7 +34,7 @@ export async function iniciar(jogo){
   async function recordes(){
     const uid=quem;if(!uid)return;
     try{
-      const ref=F.doc(db,'jogos/recordes/pessoas',uid),d=await new Promise((ok,no)=>{const f=F.onSnapshot(ref,s=>{if(s.metadata.fromCache)return;f();ok(s.exists()?s.data():null)},no)});
+      const ref=F.doc(db,'jogos/recordes/pessoas',uid),d=await new Promise((ok,no)=>{const f=F.onSnapshot(ref,{includeMetadataChanges:true},s=>{if(s.metadata.fromCache)return;f();ok(s.exists()?s.data():null)},no)});
       if(quem!==uid)return;
       let l;try{l=JSON.parse(localStorage.getItem('tempos'))}catch{}
       const t=l&&(!l.uid||l.uid===uid)?{...l.t}:{},la={};
@@ -53,10 +53,10 @@ export async function iniciar(jogo){
     if(!u){jogo.para();return}
     $('c-mail').textContent=u.displayName||u.email;$('l-pass').value='';if(dlg.open)dlg.close();
     // a tela inicial lê todos os jogos uma vez só
-    const busca=c=>new Promise((ok,no)=>{const f=F.onSnapshot(F.doc(db,c,u.uid),s=>{if(s.metadata.fromCache)return;f();ok(s.exists()?s.data():null)},no)});
+    const busca=c=>new Promise((ok,no)=>{const f=F.onSnapshot(F.doc(db,c,u.uid),{includeMetadataChanges:true},s=>{if(s.metadata.fromCache)return;f();ok(s.exists()?s.data():null)},no)});
     if(jogo.todos){jogo.todos(u.uid,busca,(c,d)=>F.setDoc(F.doc(db,c,u.uid),d));return}
     jogo.outros?.(u.uid,busca);
     const ref=F.doc(db,jogo.colecao,u.uid);
-    jogo.liga(u.uid,{set:d=>F.setDoc(ref,d),onSnapshot:(f,e)=>F.onSnapshot(ref,f,e)});
+    jogo.liga(u.uid,{set:d=>F.setDoc(ref,d),onSnapshot:(f,e)=>F.onSnapshot(ref,{includeMetadataChanges:true},f,e)});
   });
 }
